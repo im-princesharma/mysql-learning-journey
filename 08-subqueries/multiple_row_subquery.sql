@@ -1,24 +1,20 @@
 -- ==================================================
--- Title   : Multiple Row Subquery
--- Purpose : Use subqueries returning multiple rows.
--- Working : Finds employees belonging to selected
---           departments using IN operator.
+-- File: multiple_row_subquery.sql
+-- Topic: Multiple-Row Subquery
+-- Purpose: Find employees working in IT or HR departments.
+-- Prerequisite: Run setup_subquery_tables.sql first.
 -- ==================================================
 
-CREATE TABLE Departments (
-    DepartmentID INT PRIMARY KEY,
-    DepartmentName VARCHAR(50)
-);
+USE CollegeDB;
 
-INSERT INTO Departments VALUES
-(1, 'IT'),
-(2, 'HR');
-
-SELECT *
-FROM Employees
-WHERE EmployeeID IN
-(
-    SELECT EmployeeID
-    FROM Employees
-    WHERE Salary >= 35000
+SELECT
+    E.EmployeeID,
+    E.EmployeeName,
+    E.Salary,
+    E.DepartmentID
+FROM SubqueryEmployees AS E
+WHERE E.DepartmentID IN (
+    SELECT D.DepartmentID
+    FROM SubqueryDepartments AS D
+    WHERE D.DepartmentName IN ('IT', 'HR')
 );

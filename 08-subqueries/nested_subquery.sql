@@ -1,22 +1,23 @@
 -- ==================================================
--- Title   : Nested Subquery
--- Purpose : Demonstrate subqueries inside
---           another subquery.
--- Working : Retrieves employees earning the
---           highest salary.
+-- File: nested_subquery.sql
+-- Topic: Nested Subquery
+-- Purpose: Find the highest-paid employee in HR.
+-- Prerequisite: Run setup_subquery_tables.sql first.
 -- ==================================================
 
-SELECT EmployeeID,
-       EmployeeName,
-       Salary
-FROM Employees
-WHERE Salary =
-(
+USE CollegeDB;
+
+SELECT
+    EmployeeID,
+    EmployeeName,
+    Salary
+FROM SubqueryEmployees
+WHERE Salary = (
     SELECT MAX(Salary)
-    FROM Employees
-    WHERE Salary =
-    (
-        SELECT MAX(Salary)
-        FROM Employees
+    FROM SubqueryEmployees
+    WHERE DepartmentID = (
+        SELECT DepartmentID
+        FROM SubqueryDepartments
+        WHERE DepartmentName = 'HR'
     )
 );

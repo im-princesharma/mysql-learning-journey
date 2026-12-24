@@ -1,31 +1,41 @@
--- ==================================================
--- Title   : Subquery Practice Examples
--- Purpose : Demonstrate common subquery patterns.
+﻿-- ==================================================
+-- File: subquery_practice_examples.sql
+-- Topic: Subquery Practice Examples
+-- Purpose: Practice average, maximum and minimum salary subqueries.
+-- Prerequisite: Run setup_subquery_tables.sql first.
 -- ==================================================
 
--- Employees above average salary
-SELECT *
-FROM Employees
-WHERE Salary >
-(
+USE CollegeDB;
+
+-- 1. Employees earning above average salary
+SELECT
+    EmployeeID,
+    EmployeeName,
+    Salary
+FROM SubqueryEmployees
+WHERE Salary > (
     SELECT AVG(Salary)
-    FROM Employees
+    FROM SubqueryEmployees
 );
 
--- Employee with highest salary
-SELECT *
-FROM Employees
-WHERE Salary =
-(
+-- 2. Employee(s) earning the highest salary
+SELECT
+    EmployeeID,
+    EmployeeName,
+    Salary
+FROM SubqueryEmployees
+WHERE Salary = (
     SELECT MAX(Salary)
-    FROM Employees
+    FROM SubqueryEmployees
 );
 
--- Employee with lowest salary
-SELECT *
-FROM Employees
-WHERE Salary =
-(
+-- 3. Employee(s) earning the lowest salary
+SELECT
+    EmployeeID,
+    EmployeeName,
+    Salary
+FROM SubqueryEmployees
+WHERE Salary = (
     SELECT MIN(Salary)
-    FROM Employees
+    FROM SubqueryEmployees
 );
