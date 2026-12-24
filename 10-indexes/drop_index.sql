@@ -1,15 +1,15 @@
--- ==================================================
+﻿-- ==================================================
 -- Title   : Drop Index
--- Purpose : Remove an existing index.
--- Working : Deletes an index and verifies
---           remaining indexes.
+-- Purpose : Demonstrate removing an index.
 -- ==================================================
+
+USE CollegeDB;
 
 CREATE INDEX idx_salary
-ON Employees(Salary);
+ON IndexStaff(Salary);
 
-SHOW INDEX FROM Employees;
+SHOW INDEX FROM IndexStaff;
 
-DROP INDEX idx_salary ON Employees;
+DROP INDEX idx_salary ON IndexStaff;
 
-SHOW INDEX FROM Employees;
+SHOW INDEX FROM IndexStaff;
