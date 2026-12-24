@@ -1,30 +1,39 @@
+
 -- ==================================================
 -- File: merge_dml_examples.sql
 -- Topic: Combined DML Operations
 -- Purpose: Demonstrate INSERT, UPDATE, REPLACE,
---          and DELETE statements in a single workflow
+--          and DELETE in one workflow.
 -- ==================================================
 
 USE CollegeDB;
 
--- Insert record
-INSERT INTO Student
-VALUES
-(20, 'Rohan', 20, 'Delhi');
+-- Dedicated demo table; safe to recreate.
+DROP TABLE IF EXISTS DMLStudent;
 
--- Update record
-UPDATE Student
+CREATE TABLE DMLStudent (
+    Student_ID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Age INT,
+    City VARCHAR(50)
+);
+
+-- INSERT
+INSERT INTO DMLStudent (Student_ID, Name, Age, City)
+VALUES (20, 'Rohan', 20, 'Delhi');
+
+-- UPDATE
+UPDATE DMLStudent
 SET Age = 21
-WHERE StudentID = 20;
+WHERE Student_ID = 20;
 
--- Replace existing record
-REPLACE INTO Student
-VALUES
-(20, 'Rohan Sharma', 21, 'Delhi');
+-- REPLACE: replaces the row with the same primary key.
+REPLACE INTO DMLStudent (Student_ID, Name, Age, City)
+VALUES (20, 'Rohan Sharma', 21, 'Delhi');
 
--- Delete record
-DELETE FROM Student
-WHERE StudentID = 20;
+-- DELETE
+DELETE FROM DMLStudent
+WHERE Student_ID = 20;
 
--- Display final data
-SELECT * FROM Student;
+-- Display final data (empty after DELETE).
+SELECT * FROM DMLStudent;
