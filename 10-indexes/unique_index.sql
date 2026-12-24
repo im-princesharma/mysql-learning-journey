@@ -1,24 +1,19 @@
--- ==================================================
+﻿-- ==================================================
 -- Title   : Unique Index
--- Purpose : Prevent duplicate values.
--- Working : Creates a unique index on Email.
+-- Purpose : Prevent duplicate email addresses.
 -- ==================================================
 
-CREATE TABLE Users (
-    UserID INT PRIMARY KEY,
-    UserName VARCHAR(50),
-    Email VARCHAR(100)
-);
+USE CollegeDB;
 
-INSERT INTO Users VALUES
-(1,'Rahul','rahul@gmail.com'),
-(2,'Priya','priya@gmail.com'),
-(3,'Amit','amit@gmail.com');
+CREATE UNIQUE INDEX IF NOT EXISTS idx_unique_email
+ON IndexUsers(Email);
 
-CREATE UNIQUE INDEX idx_unique_email
-ON Users(Email);
-
-SHOW INDEX FROM Users;
+SHOW INDEX FROM IndexUsers;
 
 SELECT *
-FROM Users;
+FROM IndexUsers
+ORDER BY UserID;
+
+-- Duplicate email test (run separately):
+-- INSERT INTO IndexUsers
+-- VALUES (4, 'Rahul Duplicate', 'rahul@gmail.com');
