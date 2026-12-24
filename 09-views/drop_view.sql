@@ -1,21 +1,24 @@
-\-- ==================================================
--- Title   : Drop View
--- Purpose : Remove an existing SQL View.
--- Working : Demonstrates creation, usage and
---           deletion of a view.
+-- ==================================================
+-- File: drop_view.sql
+-- Title: Drop View
+-- Purpose: Create, use and remove a database view.
+-- Prerequisite: Run setup_view_tables.sql first.
 -- ==================================================
 
-CREATE VIEW TemporaryView AS
+USE CollegeDB;
+
+CREATE OR REPLACE VIEW TemporaryView AS
 SELECT
     EmployeeID,
     EmployeeName
-FROM Employees;
+FROM ViewEmployees;
 
+-- Display the view
 SELECT * FROM TemporaryView;
 
-DROP VIEW TemporaryView;
+-- Remove the view
+DROP VIEW IF EXISTS TemporaryView;
 
+-- Verify remaining views
 SHOW FULL TABLES
 WHERE Table_type = 'VIEW';
-
-SHOW TABLES;

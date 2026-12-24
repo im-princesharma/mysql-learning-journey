@@ -1,36 +1,29 @@
 -- ==================================================
--- Title   : Create View
--- Purpose : Create and use a database view.
--- Working : A view is created from employee data
---           and queried like a virtual table.
+-- File: create_view.sql
+-- Title: Create View
+-- Purpose: Create and query a database view.
+-- Prerequisite: Run setup_view_tables.sql first.
 -- ==================================================
 
-CREATE TABLE Employees (
-    EmployeeID INT PRIMARY KEY,
-    EmployeeName VARCHAR(50),
-    Department VARCHAR(30),
-    Salary DECIMAL(10,2)
-);
+USE CollegeDB;
 
-INSERT INTO Employees VALUES
-(1,'Rahul','IT',50000),
-(2,'Priya','HR',45000),
-(3,'Amit','IT',60000),
-(4,'Neha','Finance',55000),
-(5,'Karan','Marketing',40000);
-
-CREATE VIEW EmployeeSummary AS
+CREATE OR REPLACE VIEW EmployeeSummary AS
 SELECT
     EmployeeID,
     EmployeeName,
     Department
-FROM Employees;
+FROM ViewEmployees;
 
+-- Display all records
 SELECT * FROM EmployeeSummary;
 
-SELECT EmployeeName, Department
+-- Display selected columns
+SELECT
+    EmployeeName,
+    Department
 FROM EmployeeSummary;
 
+-- Display records in alphabetical order
 SELECT *
 FROM EmployeeSummary
 ORDER BY EmployeeName;

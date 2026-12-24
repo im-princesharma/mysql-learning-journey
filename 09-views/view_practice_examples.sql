@@ -1,52 +1,60 @@
 -- ==================================================
--- Title   : View Practice Examples
--- Purpose : Practical examples of SQL Views.
--- Working : Demonstrates reporting, filtering,
---           sorting and aggregation through views.
+-- File: view_practice_examples.sql
+-- Title: View Practice Examples
+-- Purpose: Practice filtered, reporting and salary views.
+-- Prerequisite: Run setup_view_tables.sql first.
 -- ==================================================
 
-CREATE VIEW HighSalaryEmployees AS
+USE CollegeDB;
+
+-- 1. View employees earning above 50000
+CREATE OR REPLACE VIEW HighSalaryEmployees AS
 SELECT
     EmployeeID,
     EmployeeName,
     Department,
     Salary
-FROM Employees
+FROM ViewEmployees
 WHERE Salary > 50000;
 
 SELECT * FROM HighSalaryEmployees;
 
-CREATE VIEW FinanceEmployees AS
+-- 2. View employees working in Finance
+CREATE OR REPLACE VIEW FinanceEmployees AS
 SELECT
     EmployeeID,
     EmployeeName,
     Salary
-FROM Employees
+FROM ViewEmployees
 WHERE Department = 'Finance';
 
 SELECT * FROM FinanceEmployees;
 
-CREATE VIEW EmployeeSalaryReport AS
+-- 3. Employee salary report
+CREATE OR REPLACE VIEW EmployeeSalaryReport AS
 SELECT
     EmployeeName,
     Department,
     Salary
-FROM Employees;
+FROM ViewEmployees;
 
 SELECT *
 FROM EmployeeSalaryReport
 ORDER BY Salary DESC;
 
+-- 4. Department-wise employee count
 SELECT
     Department,
     COUNT(*) AS EmployeeCount
-FROM Employees
+FROM ViewEmployees
 GROUP BY Department;
 
+-- 5. Overall average salary
 SELECT
     AVG(Salary) AS AverageSalary
-FROM Employees;
+FROM ViewEmployees;
 
+-- 6. High-salary employees in IT
 SELECT *
 FROM HighSalaryEmployees
 WHERE Department = 'IT';
