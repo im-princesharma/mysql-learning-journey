@@ -1,17 +1,17 @@
+
 -- ==================================================
 -- File: right_join.sql
 -- Topic: RIGHT JOIN
--- Purpose: Return all records from right table and matching records from left table
+-- Purpose: Return all departments and matching students.
+-- Prerequisite: Run setup_join_tables.sql first.
 -- ==================================================
 
 USE CollegeDB;
 
 SELECT
-    Student.StudentID,
-    Student.Name,
-    Department.DepartmentName
-FROM Student
-RIGHT JOIN Department
-ON Student.DepartmentID = Department.DepartmentID;
-
--- Departments without students will show NULL
+    S.Student_ID,
+    S.Name,
+    D.Department_Name
+FROM JoinStudent AS S
+RIGHT JOIN JoinDepartment AS D
+    ON S.Department_ID = D.Department_ID;

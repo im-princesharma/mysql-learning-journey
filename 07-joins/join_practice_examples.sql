@@ -1,30 +1,32 @@
+
 -- ==================================================
 -- File: join_practice_examples.sql
--- Topic: Join Practice Examples
--- Purpose: Compare different SQL JOIN operations
+-- Topic: JOIN Practice
+-- Purpose: Compare INNER, LEFT, RIGHT and CROSS JOIN.
+-- Prerequisite: Run setup_join_tables.sql first.
 -- ==================================================
 
 USE CollegeDB;
 
 -- INNER JOIN
-SELECT Student.Name, Department.DepartmentName
-FROM Student
-INNER JOIN Department
-ON Student.DepartmentID = Department.DepartmentID;
+SELECT S.Name, D.Department_Name
+FROM JoinStudent AS S
+INNER JOIN JoinDepartment AS D
+    ON S.Department_ID = D.Department_ID;
 
 -- LEFT JOIN
-SELECT Student.Name, Department.DepartmentName
-FROM Student
-LEFT JOIN Department
-ON Student.DepartmentID = Department.DepartmentID;
+SELECT S.Name, D.Department_Name
+FROM JoinStudent AS S
+LEFT JOIN JoinDepartment AS D
+    ON S.Department_ID = D.Department_ID;
 
 -- RIGHT JOIN
-SELECT Student.Name, Department.DepartmentName
-FROM Student
-RIGHT JOIN Department
-ON Student.DepartmentID = Department.DepartmentID;
+SELECT S.Name, D.Department_Name
+FROM JoinStudent AS S
+RIGHT JOIN JoinDepartment AS D
+    ON S.Department_ID = D.Department_ID;
 
 -- CROSS JOIN
-SELECT Student.Name, Department.DepartmentName
-FROM Student
-CROSS JOIN Department;
+SELECT S.Name, D.Department_Name
+FROM JoinStudent AS S
+CROSS JOIN JoinDepartment AS D;
